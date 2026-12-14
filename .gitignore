@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Hermes local working state
+.hermes/
+
+# LabMinder runtime artifacts — never commit patient data or digests
+labminder.db
+*.db-journal
+daily_digests/*.txt

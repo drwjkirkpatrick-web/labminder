@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Record Results — LabMinder{% endblock %}
+{% block content %}
+<h1>Record Results for {{ order.patient_name }}</h1>
+<div class="meta">Visit Date: {{ order.visit_date }} | Draw Deadline: {{ order.draw_deadline }}</div>
+
+<form method="post">
+  <table>
+    <tr><th>Lab</th><th>Estimated Turnaround</th><th>Actual Turnaround (days)</th></tr>
+    {% for ol in order_labs %}
+    <tr>
+      <td>{{ ol.lab_name }}</td>
+      <td>{{ ol.estimated_turnaround_days }} days</td>
+      <td>
+        <input type="number" step="0.1" name="actual_{{ ol.id }}" value="{{ ol.actual_turnaround_days or '' }}">
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p><em>Enter actual turnaround days to feed the learning loop. Leave blank if not yet resulted.</em></p>
+  <button type="submit">Save &amp; Complete Order</button>
+</form>
+{% endblock %}

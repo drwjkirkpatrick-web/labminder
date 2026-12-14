@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Lab Catalog — LabMinder{% endblock %}
+{% block content %}
+<h1>Lab Catalog</h1>
+<form method="post">
+  <h3>Add New Lab</h3>
+  <p>
+    <label>Name</label>
+    <input type="text" name="name" required>
+  </p>
+  <p>
+    <label>Avg Turnaround (days)</label>
+    <input type="number" step="0.1" name="days" required>
+  </p>
+  <button type="submit">Add to Catalog</button>
+</form>
+
+<h3>Existing Labs</h3>
+<table>
+  <tr><th>Name</th><th>Avg Turnaround</th><th>Consecutive Lates</th><th>Total Recorded</th><th>Manual Update</th></tr>
+  {% for lab in labs %}
+  <tr>
+    <td>{{ lab.name }}</td>
+    <td>{{ "%.1f"|format(lab.avg_turnaround_days) }}</td>
+    <td>{{ lab.consecutive_lates }}</td>
+    <td>{{ lab.total_recorded }}</td>
+    <td>
+      <form method="post" action="{{ url_for('update_lab', lab_id=lab.id) }}" style="display:flex; gap:6px;">
+        <input type="number" step="0.1" name="days" value="{{ lab.avg_turnaround_days }}" style="width:70px;">
+        <button type="submit">Update</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

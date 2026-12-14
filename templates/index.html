@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Today's Drafts — LabMinder{% endblock %}
+{% block content %}
+<h1>Reminders for Today ({{ today }})</h1>
+{% if reminders %}
+  {% for r in reminders %}
+  <div class="draft-box">
+    <div class="meta">
+      <strong>Patient:</strong> {{ r.patient_name }} &lt;{{ r.patient_email }}&gt; &nbsp;|&nbsp;
+      <strong>Visit:</strong> {{ r.visit_date }} &nbsp;|&nbsp;
+      <strong>Draw by:</strong> {{ r.draw_deadline }} &nbsp;|&nbsp;
+      <strong>Type:</strong> {% if r.reminder_type == 'first' %}1-Week Reminder{% else %}1-Day Reminder{% endif %}
+    </div>
+    <form method="post" action="{{ url_for('mark_reminder', reminder_id=r.id) }}">
+      <label>Draft Body (editable before sending):</label>
+      <textarea name="edited_body" rows="10">{{ r.edited_body or r.draft_body }}</textarea>
+      <div class="btn-row">
+        <button type="submit" name="status" value="sent">Mark as Sent</button>
+        <button type="submit" name="status" value="skipped">Skip</button>
+      </div>
+    </form>
+  </div>
+  {% endfor %}
+{% else %}
+  <p>No pending reminders for today.</p>
+{% endif %}
+
+<h2>Upcoming (Next 7 Days)</h2>
+{% if upcoming %}
+<table>
+  <tr><th>Scheduled</th><th>Patient</th><th>Type</th><th>Visit</th><th>Draw By</th></tr>
+  {% for u in upcoming %}
+  <tr>
+    <td>{{ u.scheduled_date }}</td>
+    <td>{{ u.patient_name }}</td>
+    <td>{% if u.reminder_type == 'first' %}1-Week{% else %}1-Day{% endif %}</td>
+    <td>{{ u.visit_date }}</td>
+    <td>{{ u.draw_deadline }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+  <p>No upcoming reminders.</p>
+{% endif %}
+{% endblock %}

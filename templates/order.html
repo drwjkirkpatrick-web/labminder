@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}New Order — LabMinder{% endblock %}
+{% block content %}
+<h1>Create New Lab Order</h1>
+<p>Enter the labs today at the appointment. Reminders will be timed automatically using the longest-turnaround lab.</p>
+<form method="post">
+  <p>
+    <label>Patient Name</label>
+    <input type="text" name="patient_name" required>
+  </p>
+  <p>
+    <label>Patient Email</label>
+    <input type="email" name="patient_email">
+  </p>
+  <p>
+    <label>Next Visit Date</label>
+    <input type="date" name="visit_date" required>
+  </p>
+  <p>
+    <label>Physician Name (signature line)</label>
+    <input type="text" name="physician_name" value="Your Physician">
+  </p>
+  <p>
+    <label>Select Labs</label><br>
+    <small>Timed by the slowest test selected.</small><br><br>
+    {% for lab in labs %}
+      <label style="font-weight:normal; display:block; margin-bottom:4px;">
+        <input type="checkbox" name="lab_ids" value="{{ lab.id }}">
+        {{ lab.name }} ({{ lab.avg_turnaround_days }} days)
+      </label>
+    {% endfor %}
+  </p>
+  <button type="submit">Create Order &amp; Schedule Reminders</button>
+</form>
+{% endblock %}

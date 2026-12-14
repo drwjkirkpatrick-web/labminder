@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}History — LabMinder{% endblock %}
+{% block content %}
+<h1>Active Orders</h1>
+<table>
+  <tr><th>Patient</th><th>Visit Date</th><th>Draw Deadline</th><th>Created</th><th>Action</th></tr>
+  {% for o in orders %}
+  <tr>
+    <td>{{ o.patient_name }}</td>
+    <td>{{ o.visit_date }}</td>
+    <td>{{ o.draw_deadline }}</td>
+    <td>{{ o.created_at[:10] }}</td>
+    <td><a href="{{ url_for('record_results', order_id=o.id) }}">Record Results</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
